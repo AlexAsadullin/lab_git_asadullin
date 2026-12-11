@@ -17,7 +17,7 @@ const DEFAULTS = {
 };
 
 const ALLOWED = {
-  'board.theme': ['green', 'brown', 'blue', 'gray', 'walnut'],
+  'board.theme': ['green', 'brown', 'blue', 'gray', 'slate', 'walnut'],
   'board.pieces': ['cburnett', 'neo', 'chessnut', 'merida'],
   'board.animation': ['off', 'fast', 'normal'],
   'analysis.depth': [16, 20, 24],
