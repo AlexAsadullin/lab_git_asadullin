@@ -35,7 +35,7 @@ function merge(base, extra) {
 
 /** Keep only known keys with valid values. */
 function sanitize(s) {
-  const out = merge(DEFAULTS, {});
+  const out = structuredClone(DEFAULTS);
   for (const [group, fields] of Object.entries(DEFAULTS)) {
     for (const [key, def] of Object.entries(fields)) {
       const v = s?.[group]?.[key];
@@ -101,7 +101,7 @@ class SettingsStore {
   }
 
   reset() {
-    this.settings = merge(DEFAULTS, {});
+    this.settings = structuredClone(DEFAULTS);
     writeAtomic(this.file, this.settings);
     this.#emit();
     return this.snapshot();
