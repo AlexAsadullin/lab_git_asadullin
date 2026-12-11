@@ -63,3 +63,22 @@ test('API keys: add, encrypt at rest, mask, activate, rename, copy, delete', () 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('walnut theme and settings reset', () => {
+  const dir = tmp();
+  try {
+    const store = new SettingsStore(dir, fakeSafe);
+    store.update({ board: { theme: 'walnut' }, sound: { volume: 15 } });
+    assert.strictEqual(store.get().board.theme, 'walnut');
+    assert.strictEqual(store.get().sound.volume, 15);
+    const snap = store.reset();
+    assert.strictEqual(snap.settings.board.theme, 'green');
+    assert.strictEqual(snap.settings.sound.volume, 60);
+
+    const reopened = new SettingsStore(dir, fakeSafe);
+    assert.strictEqual(reopened.get().board.theme, 'green');
+    assert.strictEqual(reopened.get().sound.volume, 60);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

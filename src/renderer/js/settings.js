@@ -8,6 +8,7 @@ export const BOARD_THEMES = {
   brown: { label: 'Brown', light: '#edd6b0', dark: '#b88762' },
   blue: { label: 'Blue', light: '#eae9d2', dark: '#4b7399' },
   gray: { label: 'Gray', light: '#e0e0e0', dark: '#9a9a9a' },
+  walnut: { label: 'Walnut', light: '#e8d4b4', dark: '#8b5e3c' },
 };
 const ANIMATION_MS = { off: 0, fast: 70, normal: 160 };
 

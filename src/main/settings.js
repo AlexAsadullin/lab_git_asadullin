@@ -17,7 +17,7 @@ const DEFAULTS = {
 };
 
 const ALLOWED = {
-  'board.theme': ['green', 'brown', 'blue', 'gray', 'slate'],
+  'board.theme': ['green', 'brown', 'blue', 'gray', 'slate', 'walnut'],
   'board.pieces': ['cburnett', 'neo', 'chessnut', 'merida'],
   'board.animation': ['off', 'fast', 'normal'],
   'analysis.depth': [16, 20, 24],
@@ -34,8 +34,8 @@ function merge(base, extra) {
 }
 
 /** Keep only known keys with valid values. */
-function sanitize(s) {
-  const out = merge(DEFAULTS, {});
+function sanitize(s, fallback = DEFAULTS) {
+  const out = structuredClone(fallback);
   for (const [group, fields] of Object.entries(DEFAULTS)) {
     for (const [key, def] of Object.entries(fields)) {
       const v = s?.[group]?.[key];
@@ -94,7 +94,14 @@ class SettingsStore {
   }
 
   update(partial) {
-    this.settings = sanitize(merge(this.settings, partial));
+    this.settings = sanitize(merge(this.settings, partial), this.settings);
+    writeAtomic(this.file, this.settings);
+    this.#emit();
+    return this.snapshot();
+  }
+
+  reset() {
+    this.settings = structuredClone(DEFAULTS);
     writeAtomic(this.file, this.settings);
     this.#emit();
     return this.snapshot();
