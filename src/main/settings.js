@@ -17,7 +17,7 @@ const DEFAULTS = {
 };
 
 const ALLOWED = {
-  'board.theme': ['green', 'brown', 'blue', 'gray'],
+  'board.theme': ['green', 'brown', 'blue', 'gray', 'walnut'],
   'board.pieces': ['cburnett', 'neo', 'chessnut', 'merida'],
   'board.animation': ['off', 'fast', 'normal'],
   'analysis.depth': [16, 20, 24],
@@ -95,6 +95,13 @@ class SettingsStore {
 
   update(partial) {
     this.settings = sanitize(merge(this.settings, partial));
+    writeAtomic(this.file, this.settings);
+    this.#emit();
+    return this.snapshot();
+  }
+
+  reset() {
+    this.settings = merge(DEFAULTS, {});
     writeAtomic(this.file, this.settings);
     this.#emit();
     return this.snapshot();
