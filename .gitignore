@@ -45,3 +45,6 @@ Desktop.ini
 *.p12
 *.cer
 *.provisionprofile
+
+# ---- lab report screenshots ----
+screenshots/
