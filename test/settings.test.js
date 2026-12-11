@@ -74,6 +74,10 @@ test('walnut theme and settings reset', () => {
     const snap = store.reset();
     assert.strictEqual(snap.settings.board.theme, 'green');
     assert.strictEqual(snap.settings.sound.volume, 60);
+
+    const reopened = new SettingsStore(dir, fakeSafe);
+    assert.strictEqual(reopened.get().board.theme, 'green');
+    assert.strictEqual(reopened.get().sound.volume, 60);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
